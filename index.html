@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clownanza</title>
+<style>
+@font-face{font-family:Rye;src:url(rye.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light;--r:#b3123c;--r2:#8e0b2e;--c:#fff3df;--ink:#3a0716;--o:#4a0618}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "DejaVu Sans",Verdana,sans-serif;overflow-x:clip;
+background:#fff;min-height:100vh}
+nav.o{text-shadow:0 2px 0 var(--o),2px 0 0 var(--o),-2px 0 0 var(--o),0 -2px 0 var(--o),1.5px 1.5px 0 var(--o),-1.5px 1.5px 0 var(--o),1.5px -1.5px 0 var(--o),-1.5px -1.5px 0 var(--o),0 4px 6px rgba(0,0,0,.35)}
+nav{color:#fff;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:12px max(16px,calc(50% - 620px));background:var(--r2)}
+nav b{font:22px Rye,serif}
+nav div{display:flex;gap:18px}
+nav a{color:#fff;font:16px Rye,serif;text-decoration:none;padding:10px 2px}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+header{text-align:center;padding:34px 16px 10px}
+h1{text-wrap:balance;font:clamp(32px,7vw,52px)/1.05 Rye,serif;margin:0;color:var(--r2)}
+header p{text-wrap:balance;margin:10px auto 0;max-width:620px;font-size:17px}
+main{padding:18px max(16px,calc(50% - 620px)) 48px}
+.scroll{overflow-x:auto;background:#fbf3e6;border:3px solid #e8d3b0;padding:10px}
+table{border-collapse:separate;border-spacing:6px}
+th,td{width:142px;min-width:142px;text-align:center;vertical-align:top;font-weight:400}
+thead th{font:15px/1.2 Rye,serif;padding:4px;white-space:nowrap}
+thead th small,tbody th small{display:block;font:12px/1.3 "DejaVu Sans",sans-serif;margin-top:4px}
+tbody th{font:15px/1.2 Rye,serif;padding:4px 4px 8px;white-space:nowrap;position:sticky;left:0;z-index:2;background:#fbf3e6;box-shadow:-16px 0 0 #fbf3e6,6px 0 0 #fbf3e6,8px 0 0 #e8d3b0}
+thead th:first-child{position:sticky;left:0;z-index:3;background:#fbf3e6;box-shadow:-16px 0 0 #fbf3e6,6px 0 0 #fbf3e6,8px 0 0 #e8d3b0}
+tbody th b{display:block;width:100%;aspect-ratio:1;background:#fff url(hybrids.png?v=9) 0 0/1300% 1300% no-repeat;margin-bottom:6px}
+td b,td u,tbody th b{cursor:zoom-in}
+@media (max-width:600px){th,td{width:104px;min-width:104px}thead th,tbody th{font-size:13px;white-space:normal}td span,td i{font-size:11.5px;white-space:normal}}
+#zm{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;cursor:zoom-out}
+#zm[hidden]{display:none}
+#zm .st{position:relative;width:min(92vw,78vh,640px);aspect-ratio:1}
+#zm .st i{position:absolute;inset:0;background-repeat:no-repeat;background-size:1200% 800%}
+#zm .st canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+#zm .st.gl canvas{display:block}#zm .st.gl i{display:none}
+#zm h3{font:clamp(24px,6vw,36px)/1.1 Rye,serif;color:var(--r2);margin:0;text-align:center;text-wrap:balance}
+#zm p{margin:0;font-size:15px;text-align:center}
+#zm button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:3px;background:var(--r2);color:#fff;font:26px/44px Rye,serif;cursor:pointer}
+
+td{background:#fff;padding:4px 4px 8px}
+td.s{background:#ffefc2}
+td b{display:block;width:100%;aspect-ratio:1;background:url(hybrids.png?v=9) 0 0/1300% 1300% no-repeat}
+td span{display:block;font-size:13px;line-height:1.25;white-space:nowrap}
+td i{display:block;font-style:normal;font-size:13px;line-height:1.25;white-space:nowrap}
+td u{display:block;width:100%;aspect-ratio:150/204;background:url(leo.png) 0 0/1700% 100% no-repeat}
+h2.sec{font:clamp(22px,4vw,30px)/1.1 Rye,serif;margin:6px 0 10px;text-align:center;color:var(--r2)}
+.scroll+h2.sec{margin-top:28px}
+.pg{max-width:720px;margin:36px auto;padding:0 18px;text-align:left}
+.pg h3{font:20px/1.2 Rye,serif;margin:26px 0 6px;color:var(--r2)}
+.pg p,.pg li{font-size:16px;line-height:1.6;text-wrap:pretty}
+.pg .d{color:#7a5a62;font-size:14px}
+.pg h2{font:36px/1.1 Rye,serif;margin:0 0 12px;color:var(--r2);text-align:center}
+footer{text-align:center;padding:0 16px 30px;font-size:13px}
+</style></head><body>
+<nav class="o"><b>Clownanza</b><div><a href="#hybrids" id="n-h">Hybrids</a><a href="#terms" id="n-t">Terms</a><a href="#privacy" id="n-p">Privacy</a></div></nav>
+<section id="v-h">
+<header class="o"><h1>The hybrid table</h1><p>Every animal body crossed with every animal trait in the Lab: 13&nbsp;by&nbsp;13, 169&nbsp;creatures.</p></header>
+<main><h2 class="sec o">Leo&rsquo;s stages</h2><div class="scroll"><table id="lz"></table></div><h2 class="sec o">The hybrids</h2><div class="scroll"><table id="t"></table></div></main>
+</section>
+<section id="v-t" hidden><div class="pg"><h2>Terms of Use</h2><p class="d">Last updated: December 22, 2026</p>
+<p>By playing Clownanza you agree to these terms.</p>
+<h3>Playing the game</h3><p>Clownanza is provided for personal entertainment. Please play fair: don&rsquo;t cheat, hack or exploit bugs.</p>
+<h3>Age and player profile</h3><p>Clownanza is for players of all ages. Using your name and photo in the player profile is for players aged 13 and older. Players under 13 play with a nickname and a drawn character, and the game sets this up automatically from the date of birth.</p>
+<h3>Virtual items</h3><p>Coins, gems, food, hearts, costumes and other in-game items have no real-world value, can&rsquo;t be exchanged for money and may change as the game is updated.</p>
+<h3>Purchases</h3><p>Purchases are optional and are processed by Google Play or the Apple App Store under their refund rules. Younger players should ask a parent before buying anything.</p>
+<h3>Ads</h3><p>The game includes ads from Google AdMob, set up for a family audience. We are not responsible for content on sites you choose to visit from an ad.</p>
+<h3>Changes</h3><p>We may update the game and these terms. If you keep playing after an update, you accept the new terms.</p>
+<h3>Contact</h3><p><a href="mailto:droragames@gmail.com">droragames@gmail.com</a></p></div></section>
+<section id="v-p" hidden><div class="pg"><h2>Privacy Policy</h2><p class="d">Last updated: December 22, 2026</p>
+<p>Clownanza is a game made by an independent developer. This policy explains what happens to your information when you play. Clownanza is for players of all ages.</p>
+<h3>What stays on your device</h3><p>You don&rsquo;t need an account to play. Your progress (coins, gems, food, Leo&rsquo;s growth, costumes and scores) and your player profile (nickname, country, date of birth and an optional photo) are saved only on your device. We don&rsquo;t receive them, and we don&rsquo;t send them to anyone.</p>
+<h3>Players under 13</h3><p>Showing a name and a photo in the profile is for players aged 13 and older. If the date of birth shows a player is under 13, the game replaces the photo with a drawn character, clears the name and asks for a nickname instead. The date of birth is used only on the device, for this age check and for the in-game birthday party.</p><p>If we add online features where players see each other, players under 13 will appear only with a nickname and a drawn character. We will update this policy before any such feature goes live.</p>
+<h3>Ads</h3><p>The game shows ads, including optional videos you can choose to watch for rewards. Ads are provided by Google AdMob, set up for a family audience for every player: no personalized ads, no ads based on your interests, and only ads suitable for all ages. Google may process limited technical information to deliver ads and prevent fraud, as described at <a href="https://policies.google.com/technologies/ads">policies.google.com</a>.</p>
+<h3>Purchases</h3><p>Purchases are optional. They are handled by Google Play or the Apple App Store, and we never see your payment details. Younger players should ask a parent before buying anything.</p>
+<h3>Children&rsquo;s privacy</h3><p>We do not knowingly collect personal information from children. Nothing a player enters in the game is sent to us. Parents who have a question can write to us at any time.</p>
+<h3>Deleting your data</h3><p>Uninstalling the game or clearing its data removes your progress and profile from your device.</p>
+<h3>Changes</h3><p>If this policy changes, we will update the date at the top of this page.</p>
+<h3>Contact</h3><p>Questions? Write to <a href="mailto:droragames@gmail.com">droragames@gmail.com</a>.</p></div></section>
+<div id="zm" hidden role="dialog" aria-modal="true" aria-label="Animal"><button type="button" aria-label="Close">&times;</button><div class="st"><i></i><i></i><canvas></canvas></div><h3></h3><p></p></div>
+<footer>Pictures are renders of the in-game models.</footer>
+<script>{
+const D={"L":[{"k":"monkey","n":"Monkey","tr":"Curly tail"},{"k":"zebra","n":"Zebra","tr":"Stripes"},{"k":"seagull","n":"Seagull","tr":"Wings"},{"k":"snake","n":"Snake","tr":"Long tail"},{"k":"leopard","n":"Leopard","tr":"Leopard head"},{"k":"elephant","n":"Elephant","tr":"Trunk"},{"k":"unicorn","n":"Unicorn","tr":"Horn"},{"k":"toucan","n":"Toucan","tr":"Big beak"},{"k":"dodo","n":"Dodo","tr":"Crest"},{"k":"kangaroo","n":"Kangaroo","tr":"Big tail"},{"k":"chicken","n":"Chicken","tr":"Comb"},{"k":"ostrich","n":"Ostrich","tr":"Plume"},{"k":"alien","n":"Alien","tr":"Antennae"}],"N":{"monkey__monkey":"Brown Monkey","monkey__zebra":"Brown Monkey","monkey__seagull":"Brown Monkey","monkey__snake":"Brown Monkey","monkey__leopard":"Brown Monkey","monkey__elephant":"Brown Monkey","monkey__unicorn":"Brown Monkey","monkey__toucan":"Brown Monkey","monkey__dodo":"Brown Monkey","monkey__kangaroo":"Brown Monkey","monkey__chicken":"Brown Monkey","monkey__ostrich":"Brown Monkey","monkey__alien":"Brown Monkey","zebra__monkey":"Monkey Zebra","zebra__zebra":"White Zebra","zebra__seagull":"White Zebra","zebra__snake":"White Zebra","zebra__leopard":"White Zebra","zebra__elephant":"White Zebra","zebra__unicorn":"White Zebra","zebra__toucan":"White Zebra","zebra__dodo":"White Zebra","zebra__kangaroo":"White Zebra","zebra__chicken":"White Zebra","zebra__ostrich":"White Zebra","zebra__alien":"White Zebra","seagull__monkey":"White Seagull","seagull__zebra":"White Seagull","seagull__seagull":"White Seagull","seagull__snake":"White Seagull","seagull__leopard":"White Seagull","seagull__elephant":"White Seagull","seagull__unicorn":"White Seagull","seagull__toucan":"White Seagull","seagull__dodo":"White Seagull","seagull__kangaroo":"White Seagull","seagull__chicken":"White Seagull","seagull__ostrich":"White Seagull","seagull__alien":"White Seagull","snake__monkey":"Green Snake","snake__zebra":"Green Snake","snake__seagull":"Green Snake","snake__snake":"Green Snake","snake__leopard":"Green Snake","snake__elephant":"Green Snake","snake__unicorn":"Green Snake","snake__toucan":"Green Snake","snake__dodo":"Green Snake","snake__kangaroo":"Green Snake","snake__chicken":"Green Snake","snake__ostrich":"Green Snake","snake__alien":"Green Snake","leopard__monkey":"Monkey Leopard","leopard__zebra":"Golden Leopard","leopard__seagull":"Golden Leopard","leopard__snake":"Golden Leopard","leopard__leopard":"Golden Leopard","leopard__elephant":"Golden Leopard","leopard__unicorn":"Golden Leopard","leopard__toucan":"Golden Leopard","leopard__dodo":"Golden Leopard","leopard__kangaroo":"Golden Leopard","leopard__chicken":"Golden Leopard","leopard__ostrich":"Golden Leopard","leopard__alien":"Golden Leopard","elephant__monkey":"Monkey Elephant","elephant__zebra":"Grey Elephant","elephant__seagull":"Grey Elephant","elephant__snake":"Grey Elephant","elephant__leopard":"Grey Elephant","elephant__elephant":"Grey Elephant","elephant__unicorn":"Grey Elephant","elephant__toucan":"Grey Elephant","elephant__dodo":"Grey Elephant","elephant__kangaroo":"Grey Elephant","elephant__chicken":"Grey Elephant","elephant__ostrich":"Grey Elephant","elephant__alien":"Grey Elephant","unicorn__monkey":"Monkey Unicorn","unicorn__zebra":"White Unicorn","unicorn__seagull":"White Unicorn","unicorn__snake":"White Unicorn","unicorn__leopard":"White Unicorn","unicorn__elephant":"White Unicorn","unicorn__unicorn":"White Unicorn","unicorn__toucan":"White Unicorn","unicorn__dodo":"White Unicorn","unicorn__kangaroo":"White Unicorn","unicorn__chicken":"White Unicorn","unicorn__ostrich":"White Unicorn","unicorn__alien":"White Unicorn","toucan__monkey":"Black Toucan","toucan__zebra":"Black Toucan","toucan__seagull":"Black Toucan","toucan__snake":"Black Toucan","toucan__leopard":"Black Toucan","toucan__elephant":"Black Toucan","toucan__unicorn":"Black Toucan","toucan__toucan":"Black Toucan","toucan__dodo":"Black Toucan","toucan__kangaroo":"Black Toucan","toucan__chicken":"Black Toucan","toucan__ostrich":"Black Toucan","toucan__alien":"Black Toucan","dodo__monkey":"Dusty Dodo","dodo__zebra":"Dusty Dodo","dodo__seagull":"Dusty Dodo","dodo__snake":"Dusty Dodo","dodo__leopard":"Dusty Dodo","dodo__elephant":"Dusty Dodo","dodo__unicorn":"Dusty Dodo","dodo__toucan":"Dusty Dodo","dodo__dodo":"Dusty Dodo","dodo__kangaroo":"Dusty Dodo","dodo__chicken":"Dusty Dodo","dodo__ostrich":"Dusty Dodo","dodo__alien":"Dusty Dodo","kangaroo__monkey":"Brown Kangaroo","kangaroo__zebra":"Brown Kangaroo","kangaroo__seagull":"Brown Kangaroo","kangaroo__snake":"Brown Kangaroo","kangaroo__leopard":"Brown Kangaroo","kangaroo__elephant":"Brown Kangaroo","kangaroo__unicorn":"Brown Kangaroo","kangaroo__toucan":"Brown Kangaroo","kangaroo__dodo":"Brown Kangaroo","kangaroo__kangaroo":"Brown Kangaroo","kangaroo__chicken":"Brown Kangaroo","kangaroo__ostrich":"Brown Kangaroo","kangaroo__alien":"Brown Kangaroo","chicken__monkey":"Beige Chicken","chicken__zebra":"Beige Chicken","chicken__seagull":"Beige Chicken","chicken__snake":"Beige Chicken","chicken__leopard":"Beige Chicken","chicken__elephant":"Beige Chicken","chicken__unicorn":"Beige Chicken","chicken__toucan":"Beige Chicken","chicken__dodo":"Beige Chicken","chicken__kangaroo":"Beige Chicken","chicken__chicken":"Beige Chicken","chicken__ostrich":"Beige Chicken","chicken__alien":"Beige Chicken","ostrich__monkey":"Black Ostrich","ostrich__zebra":"Black Ostrich","ostrich__seagull":"Black Ostrich","ostrich__snake":"Black Ostrich","ostrich__leopard":"Black Ostrich","ostrich__elephant":"Black Ostrich","ostrich__unicorn":"Black Ostrich","ostrich__toucan":"Black Ostrich","ostrich__dodo":"Black Ostrich","ostrich__kangaroo":"Black Ostrich","ostrich__chicken":"Black Ostrich","ostrich__ostrich":"Black Ostrich","ostrich__alien":"Black Ostrich","alien__monkey":"Green Alien","alien__zebra":"Green Alien","alien__seagull":"Green Alien","alien__snake":"Green Alien","alien__leopard":"Green Alien","alien__elephant":"Green Alien","alien__unicorn":"Green Alien","alien__toucan":"Green Alien","alien__dodo":"Green Alien","alien__kangaroo":"Green Alien","alien__chicken":"Green Alien","alien__ostrich":"Green Alien","alien__alien":"Green Alien"}};
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L=D.L,N=D.N;
+const head='<thead><tr class="o"><th>Body / trait</th>'+L.map(t=>'<th>'+e(t.n)+'<small>'+e(t.tr)+'</small></th>').join('')+'</tr></thead>';
+const rows=L.map((b,ri)=>'<tr><th class="o"><b role="img" data-k="'+b.k+'__'+b.k+'" data-n="'+e(N[b.k+'__'+b.k]||b.n)+'" data-d="'+e(b.n)+' body" aria-label="'+e(b.n)+'" style="background-position:'+(ri*100/12)+'% '+(ri*100/12)+'%"></b>'+e(b.n)+'<small>body</small></th>'+L.map((t,ci)=>{const k=b.k+'__'+t.k;return '<td class="o'+(b.k===t.k?' s':'')+'"><b role="img" data-k="'+k+'" data-n="'+e(N[k]||k)+'" data-d="'+e(b.n)+' body'+(b.k===t.k?'':' + '+e(b.k==='alien'&&t.k==='leopard'?'Leopard body':t.tr))+'" aria-label="'+e(N[k]||k)+'" style="background-position:'+(ci*100/12)+'% '+(ri*100/12)+'%"></b><span>'+e(N[k]||'')+'</span><i>'+(b.k===t.k?'&nbsp;':'+ '+e(b.k==='alien'&&t.k==='leopard'?'Leopard body':t.tr))+'</i></td>'}).join('')+'</tr>').join('');
+document.getElementById('t').innerHTML=head+'<tbody>'+rows+'</tbody>';
+const LZ=["Tiny Cub", "Little Cub", "Cub", "Playful Cub", "Brave Cub", "Young Lion", "Strong Lion", "Adult Lion", "Proud Lion", "Great Lion", "Majestic Lion", "Royal Lion", "Wise King", "Grand King", "Star King", "Circus Legend", "Golden Legend"];
+document.getElementById('lz').innerHTML='<tbody><tr>'+LZ.map((n,i)=>'<td class="o"><u role="img" data-k="leo_'+i+'" data-n="Leo" data-d="'+e(n)+', stage '+(i+1)+'" aria-label="Leo, '+e(n)+'" style="background-position:'+(i*100/16)+'% 0"></u><span>'+e(n)+'</span><i>Stage '+(i+1)+'</i></td>').join('')+'</tr></tbody>';
+const V={hybrids:'h',terms:'t',privacy:'p'};
+const go=()=>{const v=V[location.hash.slice(1)]||'h';for(const x of 'htp'){document.getElementById('v-'+x).hidden=x!==v;const a=document.getElementById('n-'+x);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}};
+addEventListener('hashchange',go);go();
+const Z=document.getElementById('zm'),ZI=Z.querySelectorAll('.st i'),NF=96,COLS=12,ROWS=8,SPIN=12000;let raf=0,t0=0;
+const fp=f=>((f%COLS)*100/(COLS-1))+'% '+(Math.floor(f/COLS)*100/(ROWS-1))+'%';
+const tick=t=>{if(!t0)t0=t;const x=((t-t0)%SPIN)/SPIN*NF,f=Math.floor(x),a=x-f,ea=a;ZI[0].style.backgroundPosition=fp(f);ZI[1].style.backgroundPosition=fp((f+1)%NF);ZI[1].style.opacity=ea;raf=requestAnimationFrame(tick)};
+/* live 3D: each animal is a small mesh drawn at the screen's own resolution, turning smoothly; old browsers keep the picture strip */
+const G3=(()=>{const cv=Z.querySelector('.st canvas');let gl=null;try{if(typeof DecompressionStream!=='undefined')gl=cv.getContext('webgl2',{antialias:true,premultipliedAlpha:true,alpha:true})}catch(e){}if(!gl)return null;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec3 aP;in vec3 aN;in vec3 aC;in float aE;uniform mat4 uVP;uniform float uR;uniform vec3 uMn,uSc;out vec3 vN,vW,vC;flat out float vE;
+void main(){vec3 p=uMn+aP*uSc;float c=cos(uR),s=sin(uR);vec3 w=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);vN=vec3(c*aN.x+s*aN.z,aN.y,-s*aN.x+c*aN.z);vW=w;vC=pow(aC,vec3(2.2))*1.6;vE=aE;gl_Position=uVP*vec4(w,1.);}`));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec3 vN,vW,vC;flat in float vE;uniform vec3 uEye;out vec4 o;
+void main(){vec3 n=normalize(vN),L=normalize(vec3(-.4,.6,.7)),SC=vec3(1.6,1.4,1.15),SK=vec3(.55,.6,.75),GN=vec3(.35,.3,.25);float hm=n.y*.5+.5,df=max(dot(n,L),0.);
+ vec3 c=vC*(mix(GN,SK,hm)*.8+SC*df*.6);if(vE>.5&&vE<1.5)c+=vC*.8;if(vE>1.5){vec3 v=normalize(uEye-vW),h=normalize(L+v);float nh=max(dot(n,h),0.);c+=SC*(pow(nh,70.)*1.1+pow(nh,12.)*.12)+pow(1.-max(dot(n,v),0.),3.)*.18;}
+ c=c/(1.+c*.25);o=vec4(pow(min(c,vec3(1.)),vec3(1./2.2)),1.);}`));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;const U=n=>gl.getUniformLocation(pr,n);
+ const cache={};let cur=null;
+ const load=k=>cache[k]||(cache[k]=fetch('mesh/'+k+'.bin?v=4').then(r=>{if(!r.ok)throw new Error(r.status);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}).then(b=>{
+  const dv=new DataView(b);if(dv.getUint32(0,true)!==0x314d5a43)throw new Error('bad');const nv=dv.getUint32(4,true),ni=dv.getUint32(8,true),f=o=>dv.getFloat32(o,true),mn=[f(12),f(16),f(20)],sc=[f(24),f(28),f(32)],cy=f(36),dd=f(40);
+  let o=44;const P=new Uint16Array(b,o,nv*3);o+=nv*6;if(o%4)o+=2;const N=new Int8Array(b,o,nv*3);o+=nv*3;const C=new Uint8Array(b,o,nv*3);o+=nv*3;const E=new Uint8Array(b,o,nv);o+=nv;o+=(4-o%4)%4;const big=nv>65535,I=big?new Uint32Array(b,o,ni):new Uint16Array(b,o,ni);
+  const va=gl.createVertexArray();gl.bindVertexArray(va);const at=(d,loc,sz,ty,nm)=>{const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,ty,nm,0,0)};
+  at(P,'aP',3,gl.UNSIGNED_SHORT,false);at(N,'aN',3,gl.BYTE,true);at(C,'aC',3,gl.UNSIGNED_BYTE,true);at(E,'aE',1,gl.UNSIGNED_BYTE,false);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);gl.bindVertexArray(null);
+  return{va,ni,big,mn,sc,cy,dd}}));
+ const look=(e,t)=>{const z=[e[0]-t[0],e[1]-t[1],e[2]-t[2]],zl=Math.hypot(...z);z.forEach((v,i)=>z[i]=v/zl);const x=[z[2],0,-z[0]],xl=Math.hypot(...x);x.forEach((v,i)=>x[i]=v/xl);const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]};
+ const mul=(a,b)=>{const r=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[j*4+i]+=a[k*4+i]*b[j*4+k];return r};
+ const draw=(m,ang)=>{const dpr=Math.min(2.5,devicePixelRatio||1),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(pr);
+  const e=[0,m.cy+m.dd*0.22,m.dd],n=m.dd*0.05,fr=m.dd*4,f=1/Math.tan(0.25),P=[f*H/W,0,0,0,0,f,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
+  gl.uniformMatrix4fv(U('uVP'),false,new Float32Array(mul(P,look(e,[0,m.cy,0]))));gl.uniform1f(U('uR'),ang);gl.uniform3fv(U('uMn'),m.mn);gl.uniform3fv(U('uSc'),m.sc);gl.uniform3fv(U('uEye'),e);
+  gl.bindVertexArray(m.va);gl.drawElements(gl.TRIANGLES,m.ni,m.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null)};
+ const ok=()=>{const W=cv.width,H=cv.height;if(!W||!H)return true;const px=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,px);if(gl.getError())return false;for(let i=3;i<px.length;i+=28)if(px[i]>0)return true;return false};
+ return{load,draw,ok,set:m=>cur=m,get:()=>cur}})();
+let CHK=null;
+let ZK='';
+const spin=t=>{if(!t0)t0=t;const m=G3&&G3.get();if(m){G3.draw(m,((t-t0)%SPIN)/SPIN*Math.PI*2);if(CHK){const f=CHK;CHK=null;if(!G3.ok()){G3.set(null);f();return}}}raf=requestAnimationFrame(spin)};
+const open=el=>{const k=el.dataset.k;if(!k)return;CHK=null;ZK=k;const st=Z.querySelector('.st');Z.querySelector('h3').textContent=el.dataset.n||'';Z.querySelector('p').textContent=el.dataset.d||'';Z.hidden=false;t0=0;cancelAnimationFrame(raf);
+ const sprites=()=>{if(ZK!==k)return;st.classList.remove('gl');const u='url(turn/'+k+'.webp?v=9)';ZI.forEach(i=>i.style.backgroundImage=u);ZI[0].style.backgroundPosition=fp(0);ZI[1].style.opacity=0;cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(tick)};
+ if(G3){G3.set(null);st.classList.add('gl');G3.load(k).then(m=>{if(ZK!==k||Z.hidden)return;G3.set(m);CHK=sprites;t0=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(spin)}).catch(()=>sprites())}else sprites();
+ Z.querySelector('button').focus()};
+const close=()=>{Z.hidden=true;cancelAnimationFrame(raf)};
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-k]');if(el&&Z.hidden){open(el);return}if(!Z.hidden&&ev.target.closest('#zm'))close()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!Z.hidden)close()});
+
+}</script></body></html>
